@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #f4f5f1;
+  --surface: #ffffff;
+  --surface2: #eef1ec;
+  --ink: #111915;
+  --muted: #5b6a61;
+  --faint: #8a978e;
+  --line: #e0e5df;
+  --line2: #c9d2ca;
+  --brand: #0b6a3e;
+  --brandink: #ffffff;
+  --brandsoft: #e4f1e9;
+  --ball: #bf1f38;
+  --ballsoft: #fae9ec;
+  --amber: #9a5308;
+  --ambersoft: #fbf0df;
+  --sky: #1c5c86;
+  --skysoft: #e7f1f8;
+  --shadow: 0 1px 2px rgb(16 26 20 / 0.05), 0 8px 24px -18px rgb(16 26 20 / 0.35);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0a110e;
+  --surface: #111a16;
+  --surface2: #17231d;
+  --ink: #eff5f0;
+  --muted: #9eb0a5;
+  --faint: #6d8175;
+  --line: #1e2c25;
+  --line2: #2b3d33;
+  --brand: #3fd08a;
+  --brandink: #052013;
+  --brandsoft: #11281e;
+  --ball: #ff667a;
+  --ballsoft: #2b1418;
+  --amber: #f0a650;
+  --ambersoft: #2b1f0d;
+  --sky: #7fc6f2;
+  --skysoft: #11212c;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 26px -18px rgb(0 0 0 / 0.8);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-brand: var(--brand);
+  --color-brandink: var(--brandink);
+  --color-brandsoft: var(--brandsoft);
+  --color-ball: var(--ball);
+  --color-ballsoft: var(--ballsoft);
+  --color-amber: var(--amber);
+  --color-ambersoft: var(--ambersoft);
+  --color-sky: var(--sky);
+  --color-skysoft: var(--skysoft);
+  --shadow-card: var(--shadow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brandsoft);
+  color: var(--ink);
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+button,
+[role="tab"],
+a {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

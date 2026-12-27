@@ -32,10 +32,12 @@ model Match {
   cycleStartSeq Int      @default(1)
   nextSeq       Int      @default(1)
   innings       Int      @default(1)
-  runs          Int      @default(0)
-  wickets       Int      @default(0)
-  legalBalls    Int      @default(0)
-  target        Int?
+  runs            Int      @default(0)
+  wickets         Int      @default(0)
+  legalBalls      Int      @default(0)
+  deliveriesInOver Int     @default(0)
+  overRuns        Int      @default(0)
+  target          Int?
   status        String   @default("live")
   summaries     Json?
   createdAt     DateTime @default(now())
@@ -65,6 +67,9 @@ model Ball {
   bowler     String
   text       String
   commentary String?
+  scoreRuns       Int
+  scoreWickets    Int
+  scoreLegalBalls Int
   createdAt  DateTime @default(now())
 
   match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
