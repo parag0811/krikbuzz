@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  fan
+  admin
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(fan)
+  createdAt    DateTime @default(now())
+
+  predictions Prediction[]
+  chats       ChatMessage[]
+}
+
+model Match {
+  id            String   @id
+  name          String
+  teams         Json
+  cycle         Int      @default(1)
+  cycleStartSeq Int      @default(1)
+  nextSeq       Int      @default(1)
+  innings       Int      @default(1)
+  runs          Int      @default(0)
+  wickets       Int      @default(0)
+  legalBalls    Int      @default(0)
+  target        Int?
+  status        String   @default("live")
+  summaries     Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  balls       Ball[]
+  predictions Prediction[]
+  chats       ChatMessage[]
+}
+
+model Ball {
+  id         String   @id @default(cuid())
+  matchId    String
+  seq        Int
+  cycle      Int
+  innings    Int
+  over       Int
+  ballInOver Int
+  legal      Boolean
+  runs       Int
+  batterRuns Int
+  extras     Int
+  extraType  String?
+  wicket     Boolean  @default(false)
+  wicketType String?
+  batter     String
+  bowler     String
+  text       String
+  commentary String?
+  createdAt  DateTime @default(now())
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, seq])
+  @@index([matchId, cycle, innings, over])
+  @@index([matchId, createdAt])
+}
+
+model Prediction {
+  id          String   @id @default(cuid())
+  userId      String
+  matchId     String
+  cycle       Int
+  innings     Int
+  over        Int
+  bucketIndex Int
+  bucket      String
+  points      Int?
+  scored      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, matchId, cycle, innings, over])
+  @@index([matchId, cycle, innings, over])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  matchId   String
+  userId    String
+  text      String
+  createdAt DateTime @default(now())
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt])
+}
